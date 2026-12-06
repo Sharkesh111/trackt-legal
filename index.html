@@ -1,20 +1,46 @@
 <!doctype html>
-<html lang="en">
+<!--
+  SERVER 83: the home page. ONE config value: data-store-url below. Leave it empty and the App Store
+  button stays hidden; put the App Store URL in it (https://apps.apple.com/app/id...) and republish,
+  and the button shows. Every link here is relative, so the page works the same on
+  https://playtrackt.com/ and https://sharkesh111.github.io/trackt-legal/. No tracking, no external scripts.
+-->
+<html lang="en" data-store-url="">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Trackt</title>
+<meta name="description" content="Rank albums, play music games and argue about music with your friends.">
 <link rel="stylesheet" href="style.css">
+<style>
+  .home { text-align: center; padding-top: 14vh; }
+  .home h1 { font-size: 40px; letter-spacing: .02em; margin-bottom: 8px; }
+  .home .line { color: var(--muted); font-size: 18px; margin: 0 0 32px; }
+  .store-btn { display: inline-block; padding: 14px 28px; border-radius: 13px; background: var(--text);
+    color: var(--bg); font-weight: 700; text-decoration: none; }
+  .home ul { list-style: none; padding: 0; margin: 40px 0 0; }
+  .home li { display: inline; margin: 0 10px; }
+</style>
 </head>
 <body>
-<main>
+<main class="home">
 <h1>Trackt</h1>
-<p class="updated">Talk about music, line by line.</p>
+<p class="line">Rank albums, play music games and argue about music with your friends.</p>
+<p id="store" hidden><a class="store-btn" id="store-link" href="">Download on the App Store</a></p>
 <ul>
 <li><a href="privacy/">Privacy Policy</a></li>
+<li><a href="terms/">Terms of Use</a></li>
 <li><a href="support/">Support</a></li>
 </ul>
 <footer>Trackt · Eshar Hans · <a href="mailto:trackt.app.support@gmail.com">trackt.app.support@gmail.com</a></footer>
 </main>
+<script>
+  // The App Store button shows only once data-store-url (the <html> tag above) holds a URL.
+  var url = document.documentElement.getAttribute('data-store-url');
+  if (url && /^https:\/\/apps\.apple\.com\//.test(url)) {
+    document.getElementById('store-link').href = url;
+    document.getElementById('store').hidden = false;
+  }
+</script>
 </body>
 </html>

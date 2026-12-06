@@ -8,29 +8,48 @@
 </head>
 <body>
 <main>
-<nav><a href="../">Trackt</a><a href="../support/">Support</a></nav>
+<nav><a href="../">Trackt</a><a href="../terms/">Terms of Use</a><a href="../support/">Support</a></nav>
 <h1>Trackt Privacy Policy</h1>
-<p class="updated">Last updated: 12 November 2026</p>
+<p class="updated">Last updated: 4 December 2026</p>
 
 <p>Trackt is an app for talking about music: you rank albums, rate songs, play music games, and discuss lyric lines, songs and albums with other people. This policy explains what Trackt collects, why, who else handles it, and how to delete it. Trackt is run by Eshar Hans (“we”). Questions: <a href="mailto:trackt.app.support@gmail.com">trackt.app.support@gmail.com</a>.</p>
 
 <h2>What we collect</h2>
 <h3>Your account</h3>
 <ul>
-<li>Email address and password (the password is stored only as a hash by our auth provider), or your Apple ID token if you use Sign in with Apple (Apple may give us a private relay email).</li>
+<li>Email address and password (the password is stored only as a hash by our auth provider), or your Apple ID token if you use Sign in with Apple (Apple may give us a private relay email). We email you to confirm your address and to reset your password; those emails are sent for us by Brevo.</li>
 <li>Date of birth, asked once when you sign up. We use it to keep under-13s out and to work out your age bracket. It is not shown to anyone.</li>
 <li>Your username (handle), and anything you choose to add to your profile: display name, bio, profile photo, school, favourite artist and album, and links to Instagram, TikTok, X or a website.</li>
+</ul>
+<h3>Your school, only if you add one</h3>
+<ul>
+<li>A school shows on your profile only once you verify it with your school email address. We email a 6-digit code to that address (through Brevo) and you type it into the app.</li>
+<li>We never store the school email address itself. We keep a one-way hash of it (SHA-256), its domain (for example, stanford.edu), the school you picked, the code as a salted one-way hash that expires after 1 hour, how many wrong tries and how many sends there have been (to limit abuse), and the date you were verified.</li>
+<li>The school email address is never shown to anyone, never used to sign in and never used for marketing.</li>
+<li>If your school can’t be verified yet and you tap Tell us, we receive the school’s name and your address’s domain only, never the address.</li>
 </ul>
 <h3>What you post and do in the app</h3>
 <ul>
 <li>Takes (short posts), comments and replies, photos and GIFs you attach, reactions and upvotes.</li>
 <li>Album rankings, song ratings, saved albums, artists you like, who you follow, people you block or hide, and reports you send.</li>
-<li>Game play: your games, answers, scores, streaks, pools you build and hearts.</li>
-<li>These are public in the app where the feature is public (your profile, posts, comments and rankings), and private where it is private (hides, blocks, reports, game history).</li>
+<li>Game play: your games, answers, scores, streaks, pools you build, and hearts (the lives that start and continue a game in Name That Song and Higher or Lower).</li>
+<li>These are public in the app where the feature is public (your profile, posts, comments and rankings), and private where it is private (hides, blocks, reports, game history, hearts).</li>
+</ul>
+<h3>Purchases, only if you buy something</h3>
+<ul>
+<li>You can buy packs of hearts (3, 10 or 25) as in-app purchases. Apple takes the payment: we never see your card or payment details, or your Apple ID.</li>
+<li>RevenueCat, which manages the purchases for us, receives your Trackt account ID and the purchase details Apple gives it (which pack, transaction ID, time, price and currency, store country). It tells our server about each purchase or refund, and we record the hearts added or removed with the pack and a reference to the purchase.</li>
+</ul>
+<h3>Ads, only when you choose to watch one</h3>
+<ul>
+<li>Trackt has no banner or pop-up ads. In Name That Song and Higher or Lower you can choose to watch a rewarded video ad, from Google AdMob, to play a run without spending a heart or to keep a run going.</li>
+<li>Ads are requested as non-personalised, and Trackt never asks for permission to track you, so Google does not get your device’s advertising identifier from Trackt.</li>
+<li>When an ad is requested or shown, Google’s ad software receives information about the device and the app (such as the device model, system version, identifiers limited to this app, the network address, from which Google can estimate a general location such as the city, how you interact with the ad, and diagnostic data), as described in Google’s own policy (<a href="https://policies.google.com/technologies/partner-sites">policies.google.com/technologies/partner-sites</a>).</li>
+<li>With each ad we also send Google your Trackt account ID and the game’s run ID. Google sends these back to our server, signed, to prove the ad was watched before the reward is given. We record that the reward was granted (the run and Google’s reference for the ad view).</li>
 </ul>
 <h3>How you use the app</h3>
 <ul>
-<li>Trackt records which features you use and when - for example opening the app, signing up, ranking an album, rating a song, posting a take or a comment, following someone, starting and finishing a game (and its score), sharing, tapping Notify me, and turning notifications on or off - with the app version, build and whether it’s an iPhone. We record this ourselves, in our own database; no analytics company receives it.</li>
+<li>Trackt records which features you use and when - for example opening the app, signing up, ranking an album, rating a song, posting a take or a comment, following someone, starting and finishing a game (and its score), playing Trackt Daily, sharing, tapping Notify me, and turning notifications on or off - with the app version, build and whether it’s an iPhone. We record this ourselves, in our own database; no analytics company receives it.</li>
 <li>It is linked to your account, or, before you sign up, to a random ID made for this install. It never includes what you write, your email, your username or your contacts.</li>
 <li>We use it to understand which parts of Trackt people use and whether they come back, never for advertising and never to track you across other apps or websites.</li>
 </ul>
@@ -44,20 +63,29 @@
 <ul>
 <li>If you tap Find people from your contacts, your phone turns each phone number and email into a one-way code (a SHA-256 hash) and sends only those codes. We compare them with the codes of people already on Trackt and keep nothing from the request. Contact names never leave your phone. You can turn off being found this way in Settings.</li>
 </ul>
+
+<h3>Song previews</h3>
+<ul>
+<li>Song clips are Apple’s iTunes previews. They stream from Apple when you press play (or when a game round plays one) and are never stored by us or on your phone. Every screen that plays one shows “Listen on Apple Music · Previews courtesy of iTunes”, a link to the music in Apple Music. Videos you save or share from a game have no sound in them.</li>
+</ul>
+
 <h3>Device and safety information</h3>
 <ul>
 <li>A random ID for this install and the network address of a contacts request, both stored only as one-way hashes, to limit spam (how many posts or contact lookups one phone can make).</li>
 <li>Crash reports, if crash reporting is on: what went wrong in the app, the app version, device model and system version, and an anonymous ID (a one-way code made from your account ID). No email, username, IP address, screenshots or what you typed.</li>
 </ul>
-<p>We do not collect your location, your listening history from other apps, or your contacts’ names. We do not sell your data and we do not track you across other companies’ apps or websites.</p>
+<p>We do not collect your precise location, your listening history from other apps, or your contacts’ names. We do not sell your data and we do not track you across other companies’ apps or websites.</p>
 
 <h2>Why we use it</h2>
-<p>To run your account and the app’s features; to show your posts, rankings and profile to other people as the app is designed to; to keep the app safe (filtering slurs, scanning uploaded photos and GIFs for explicit content, rate limits, reports and blocks); and to find and fix crashes.</p>
+<p>To run your account and the app’s features; to show your posts, rankings and profile to other people as the app is designed to; to verify a school; to deliver hearts you buy and the extra plays you earn by watching an ad; to keep the app safe (filtering slurs, scanning uploaded photos and GIFs for explicit content, rate limits, reports and blocks); and to find and fix crashes.</p>
 
 <h2>Who else handles it</h2>
 <ul>
 <li><strong>Supabase</strong> hosts our database, sign-in and file storage.</li>
-<li><strong>Apple</strong>: Sign in with Apple; song previews stream from Apple’s iTunes service when you press play (Apple sees the request, not who you are on Trackt).</li>
+<li><strong>Brevo</strong> (Sendinblue) sends our emails: sign-up confirmation and password reset to your account email, and the 6-digit code to your school email when you verify a school. It receives the address and the email’s words, and keeps a delivery log for a limited time.</li>
+<li><strong>Apple</strong>: Sign in with Apple; in-app purchases (Apple takes the payment); song previews stream from Apple’s iTunes service when a clip plays (Apple sees the request, not who you are on Trackt); and Apple’s push service delivers notifications.</li>
+<li><strong>RevenueCat</strong> manages in-app purchases for us: it receives your Trackt account ID and the purchase details from Apple (see Purchases above).</li>
+<li><strong>Google AdMob</strong> shows the rewarded ads you choose to watch (see Ads above).</li>
 <li><strong>GIPHY</strong>: when you search for a GIF, our server sends your search words to GIPHY. Your account is never sent.</li>
 <li><strong>Sightengine</strong> scans photos and GIFs you upload for nudity, gore and images of minors before they’re stored. The image is not kept by them for us.</li>
 <li><strong>Sentry</strong> receives crash reports (see above), once crash reporting is switched on.</li>
@@ -65,16 +93,17 @@
 </ul>
 
 <h2>How long we keep it</h2>
-<p>As long as your account exists (that includes usage events and notification settings; a push token goes when you sign out or the phone stops accepting notifications). Spam-limit records are kept for up to a few days. Crash reports expire on Sentry’s retention schedule. Backups of the database are encrypted and replaced on a rolling basis.</p>
+<p>As long as your account exists (that includes usage events, school verification records, hearts and notification settings; a push token goes when you sign out or the phone stops accepting notifications). An unused school code expires after 1 hour. Spam-limit records are kept for up to a few days. Crash reports expire on Sentry’s retention schedule, and Brevo’s email logs on Brevo’s. Apple keeps its own record of any purchase. Backups of the database are encrypted and replaced on a rolling basis.</p>
 
 <h2>Deleting your account</h2>
-<p>Settings &gt; Delete account. This permanently deletes your profile, ratings, rankings, posts, comments, game scores and hearts (including any you bought), your uploaded photos and GIFs, your usage events, push tokens and notification settings, and your sign-in. Comments that someone else replied to stay as “[deleted]” from “Deleted user”, so other people’s replies still make sense; your name and words are removed. If you used Sign in with Apple, we also ask Apple to revoke Trackt’s access. Copies in encrypted backups age out.</p>
+<p>Settings &gt; Delete account. This permanently deletes your profile, ratings, rankings, posts, comments, game scores and hearts (including any you bought), your school and school verification records, your uploaded photos and GIFs, your usage events, push tokens and notification settings, and your sign-in. Comments that someone else replied to stay as “[deleted]” from “Deleted user”, so other people’s replies still make sense; your name and words are removed. We also ask RevenueCat to delete its record of you, and, if you used Sign in with Apple, we ask Apple to revoke Trackt’s access. Apple keeps its own record of purchases you made. Copies in encrypted backups age out.</p>
+<p>Reports are kept. If you report something, or something you posted or your account is reported, and then either of you deletes their account, we keep the report so we can moderate fairly, but without anything that identifies either of you: only its reason, date and status, what kind of thing was reported, and a one-way fingerprint (a SHA-256 hash) of the reported post’s text, so we can recognise the same text if it is posted again. Your user id, any link to your posts or account, and any words you added to a report are removed.</p>
 
 <h2>Children</h2>
 <p>Trackt is not for children under 13. Sign-up asks for a date of birth and stops anyone under 13.</p>
 
 <h2>Your choices</h2>
-<p>You can edit or delete your posts, change your profile, turn off being found from contacts, choose which notifications you get (Settings &gt; Notifications) or turn them off in iPhone Settings, block people, and delete your account at any time in the app. For anything else, email <a href="mailto:trackt.app.support@gmail.com">trackt.app.support@gmail.com</a>.</p>
+<p>You can edit or delete your posts, change your profile, remove your school, turn off being found from contacts, choose which notifications you get (Settings &gt; Notifications) or turn them off in iPhone Settings, block people, and delete your account at any time in the app. Watching an ad and buying hearts are always your choice; nothing in Trackt requires either. For anything else, email <a href="mailto:trackt.app.support@gmail.com">trackt.app.support@gmail.com</a>.</p>
 
 <h2>Changes</h2>
 <p>If this policy changes we’ll update the date above and, for a significant change, tell you in the app.</p>
