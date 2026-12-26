@@ -1,0 +1,189 @@
+<!doctype html>
+<!--
+  LAUNCH 107: the password-reset page. A reset email's link lands here when the app's server
+  setting app_config.reset_page_url names this address (owner steps:
+  docs/evidence/2026-12-22-launch-107/password-reset-owner-steps.md).
+  It offers two ways to finish, with the same link:
+    * "Open in Trackt" hands the link to the app (mobile://reset-password...), which shows its
+      "New password" screen;
+    * the form below sets the new password right here, for someone without the app on this device.
+  TWO config values on the <html> tag: data-supabase-url (the project's address) and
+  data-supabase-key (the PUBLISHABLE key, the same public value the app ships with - never the
+  secret key). The page talks only to that address. No tracking, no external scripts, nothing stored.
+  Works the same on https://playtrackt.com/reset/ and https://sharkesh111.github.io/trackt-legal/reset/.
+-->
+<html lang="en" data-supabase-url="https://rckusbfdgookjehncbuj.supabase.co" data-supabase-key="sb_publishable_NXJNmEJqnR_wfBlOSk0vVQ_ytWK2qFa">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<title>New password · Trackt</title>
+<style>
+  :root { --bg:#ffffff; --text:#16181d; --muted:#636a78; --link:#145ac8; --rule:#e3e6ec; --inset:#f1f3f7; --danger:#c62f2f; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#111317; --text:#eceef2; --muted:#a3a9b6; --link:#7fb0ff; --rule:#2a2e36; --inset:#1c1f26; --danger:#ff8a80; } }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font:16px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+  main { max-width:420px; margin:0 auto; padding:32px 20px 64px; }
+  nav { font-size:14px; margin-bottom:32px; } nav a { color:var(--link); }
+  h1 { font-size:28px; line-height:1.25; margin:0 0 6px; }
+  p { margin:0 0 16px; } .muted { color:var(--muted); }
+  a.btn, button.btn { display:block; width:100%; margin:12px 0; padding:14px 16px; border:0; border-radius:13px; font:inherit; font-weight:700; text-align:center; text-decoration:none; cursor:pointer; }
+  .open { background:#1C6BF0; color:#fff; }
+  .save { background:var(--text); color:var(--bg); }
+  .save[disabled] { opacity:.5; cursor:default; }
+  label { display:block; font-size:13px; color:var(--muted); margin:16px 0 6px; }
+  input { width:100%; padding:13px 14px; border:1px solid transparent; border-radius:13px; background:var(--inset); color:var(--text); font:inherit; }
+  input:focus { outline:none; border-color:#1C6BF0; }
+  .or { display:flex; align-items:center; gap:12px; color:var(--muted); font-size:13px; margin:20px 0 4px; }
+  .or:before, .or:after { content:""; flex:1; height:1px; background:var(--rule); }
+  .err { color:var(--danger); font-size:14px; min-height:20px; margin:10px 0 0; }
+  [hidden] { display:none !important; }
+</style>
+</head>
+<body>
+<main>
+<nav><a href="../">Trackt</a></nav>
+
+<section id="s-form" hidden>
+  <h1>New password</h1>
+  <p class="muted">Choose a new password for your Trackt account.</p>
+  <a class="btn open" id="open-app" href="#">Open in Trackt</a>
+  <div class="or">or set it here</div>
+  <form id="form" novalidate>
+    <label for="p1">New password</label>
+    <input id="p1" type="password" autocomplete="new-password" minlength="8" required>
+    <label for="p2">Confirm password</label>
+    <input id="p2" type="password" autocomplete="new-password" minlength="8" required>
+    <p class="err" id="err" role="alert"></p>
+    <button class="btn save" id="save" type="submit">Save new password</button>
+  </form>
+  <p class="muted" style="font-size:13px">At least 8 characters.</p>
+</section>
+
+<section id="s-done" hidden>
+  <h1>Password updated</h1>
+  <p class="muted">Open Trackt and log in with your new password.</p>
+  <a class="btn open" href="mobile://">Open Trackt</a>
+</section>
+
+<section id="s-app" hidden>
+  <h1>New password</h1>
+  <p class="muted">This link finishes in the app, on the phone where you asked for it.</p>
+  <a class="btn open" id="open-app-only" href="#">Open in Trackt</a>
+</section>
+
+<section id="s-expired" hidden>
+  <h1>Link expired</h1>
+  <p class="muted">This reset link has expired or was already used. Open Trackt, tap “Forgot password?” on the log-in screen and ask for a new one.</p>
+  <a class="btn open" href="mobile://">Open Trackt</a>
+</section>
+
+<section id="s-none">
+  <h1>New password</h1>
+  <p class="muted">Open this page from the link in your reset email. To get one, open Trackt and tap “Forgot password?” on the log-in screen.</p>
+</section>
+</main>
+<script>
+(function () {
+  var root = document.documentElement;
+  var SB = (root.getAttribute('data-supabase-url') || '').replace(/\/+$/, '');
+  var KEY = root.getAttribute('data-supabase-key') || '';
+  var MIN = 8;
+
+  // The link's parts: query and fragment merged (the query wins), as the app reads them.
+  function params(search, hash) {
+    var out = {};
+    [search.replace(/^\?/, ''), hash.replace(/^#/, '')].forEach(function (chunk) {
+      if (!chunk) return;
+      chunk.split('&').forEach(function (pair) {
+        var eq = pair.indexOf('=');
+        if (eq <= 0) return;
+        var k = pair.slice(0, eq);
+        try { if (!(k in out)) out[k] = decodeURIComponent(pair.slice(eq + 1).replace(/\+/g, ' ')); } catch (e) {}
+      });
+    });
+    return out;
+  }
+  var search = location.search, hash = location.hash;
+  var p = params(search, hash);
+  // The same link, on the app's own scheme (the app's "New password" screen takes it from there).
+  var appLink = 'mobile://reset-password' + search + hash;
+  // The address bar should not keep a working link.
+  try { history.replaceState(null, '', location.pathname); } catch (e) {}
+
+  function show(id) {
+    ['s-form', 's-done', 's-app', 's-expired', 's-none'].forEach(function (s) {
+      document.getElementById(s).hidden = s !== id;
+    });
+  }
+  var hasTokens = !!(p.access_token && p.refresh_token);
+  var hasHash = !!p.token_hash;
+  var failed = !!(p.error || p.error_code || p.error_description);
+
+  if (hasTokens || hasHash) {
+    document.getElementById('open-app').href = appLink;
+    show('s-form');
+  } else if (p.code) {
+    document.getElementById('open-app-only').href = appLink;
+    show('s-app');
+  } else if (failed) {
+    show('s-expired');
+  } else {
+    show('s-none');
+  }
+
+  function api(path, method, body, token) {
+    var headers = { 'Content-Type': 'application/json', apikey: KEY };
+    if (token) headers.Authorization = 'Bearer ' + token;
+    return fetch(SB + path, { method: method, headers: headers, body: body ? JSON.stringify(body) : undefined })
+      .then(function (res) {
+        return res.json().catch(function () { return {}; }).then(function (j) { return { ok: res.ok, status: res.status, body: j }; });
+      });
+  }
+  function message(r) {
+    var m = (r.body && (r.body.msg || r.body.message || r.body.error_description)) || '';
+    if (/expired|invalid|used|not found/i.test(m) || r.status === 401 || r.status === 403) return null; // the link is dead
+    if (/password/i.test(m)) return m;                // the server's own password rule, written for people
+    return 'That didn’t work. Check your connection and try again.';
+  }
+
+  var token = hasTokens ? p.access_token : null;
+  var busy = false;
+  document.getElementById('form').addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    if (busy) return;
+    var err = document.getElementById('err');
+    var p1 = document.getElementById('p1').value, p2 = document.getElementById('p2').value;
+    if (p1.length < MIN) { err.textContent = 'At least ' + MIN + ' characters.'; return; }
+    if (p1 !== p2) { err.textContent = 'Passwords don’t match.'; return; }
+    err.textContent = '';
+    busy = true;
+    var save = document.getElementById('save');
+    save.disabled = true;
+    // A one-time hash is exchanged for the recovery session first; a session in the link is used as it is.
+    var ready = token
+      ? Promise.resolve(token)
+      : api('/auth/v1/verify', 'POST', { type: 'recovery', token_hash: p.token_hash }).then(function (r) {
+          if (!r.ok || !r.body.access_token) throw r;
+          token = r.body.access_token;
+          return token;
+        });
+    ready
+      .then(function (t) { return api('/auth/v1/user', 'PUT', { password: p1 }, t); })
+      .then(function (r) {
+        if (!r.ok) throw r;
+        // The link's session has done its one job: end it, so the link opens nothing afterwards.
+        return api('/auth/v1/logout?scope=local', 'POST', null, token).catch(function () {}).then(function () { show('s-done'); });
+      })
+      .catch(function (r) {
+        var m = r && typeof r.status === 'number' ? message(r) : 'That didn’t work. Check your connection and try again.';
+        if (m === null) { show('s-expired'); return; }
+        err.textContent = m;
+      })
+      .then(function () { busy = false; save.disabled = false; });
+  });
+})();
+</script>
+</body>
+</html>
