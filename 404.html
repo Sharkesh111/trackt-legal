@@ -6,9 +6,8 @@
 <title>Trackt</title>
 <meta property="og:title" content="Join me on Trackt">
 <meta property="og:description" content="Ranking albums and arguing about music.">
-<!-- GitHub Pages serves this page for every unknown path, at any depth, on BOTH addresses:
-     https://playtrackt.com/... (site at the root) and https://sharkesh111.github.io/trackt-legal/...
-     (site under /trackt-legal/). So nothing here may use a root-absolute path: the styles are inline
+<!-- The host serves this page for every unknown path, at any depth, with the site at the root
+     (https://playtrackt.com/...) or under /trackt-legal/. So nothing here may use a root-absolute path: the styles are inline
      (the same rules as style.css) and the links are set below from the address the page was opened on. -->
 <style>
   :root { --bg:#ffffff; --text:#16181d; --muted:#636a78; --link:#145ac8; --rule:#e3e6ec; }
@@ -30,17 +29,17 @@
 </head>
 <body>
 <main id="page">
-<nav><a class="home-link" href="https://sharkesh111.github.io/trackt-legal/">Trackt</a></nav>
+<nav><a class="home-link" href="https://playtrackt.com/">Trackt</a></nav>
 <h1>Page not found</h1>
-<p><a class="home-link" href="https://sharkesh111.github.io/trackt-legal/">Go to the Trackt home page</a>.</p>
+<p><a class="home-link" href="https://playtrackt.com/">Go to the Trackt home page</a>.</p>
 </main>
 <script>
-  // SERVER 83: where the site lives on this address - '/trackt-legal/' on the GitHub address, '/' on
-  // playtrackt.com (or any custom domain).
+  // SERVER 83: where the site lives on this address - '/' on playtrackt.com, '/trackt-legal/' when
+  // it is served under that folder.
   var BASE = /^\/trackt-legal(\/|$)/.test(location.pathname) ? '/trackt-legal/' : '/';
   var links = document.querySelectorAll('a.home-link');
   for (var i = 0; i < links.length; i++) links[i].href = BASE;
-  // SWEEP 81 (T302): {site}/i/{handle} - an invite. GitHub Pages has no rewrites, so the site's 404
+  // SWEEP 81 (T302): {site}/i/{handle} - an invite. The host has no rewrites, so the site's 404
   // page answers every /i/... path: "Open in Trackt" hands the handle to the app (mobile://i/{handle}),
   // "Get Trackt" goes to the store link (same value as app_config.invite_fallback_url - change both
   // together).

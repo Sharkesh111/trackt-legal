@@ -10,7 +10,8 @@
   TWO config values on the <html> tag: data-supabase-url (the project's address) and
   data-supabase-key (the PUBLISHABLE key, the same public value the app ships with - never the
   secret key). The page talks only to that address. No tracking, no external scripts, nothing stored.
-  Works the same on https://playtrackt.com/reset/ and https://sharkesh111.github.io/trackt-legal/reset/.
+  It refuses to be shown inside another site's frame (RELEASE 117).
+  Its links are relative, so it works the same wherever the site is served.
 -->
 <html lang="en" data-supabase-url="https://rckusbfdgookjehncbuj.supabase.co" data-supabase-key="sb_publishable_NXJNmEJqnR_wfBlOSk0vVQ_ytWK2qFa">
 <head>
@@ -19,6 +20,11 @@
 <meta name="robots" content="noindex">
 <meta name="referrer" content="no-referrer">
 <title>New password · Trackt</title>
+<!-- RELEASE 117: this page is never shown inside another site's frame. It starts hidden; the
+     last script on the page shows it only when it is the top page (the host cannot send the
+     header that would say this, so the page says it for itself). -->
+<style id="frame-guard">html { display: none !important; }</style>
+<noscript><style>html { display: block !important; }</style></noscript>
 <style>
   :root { --bg:#ffffff; --text:#16181d; --muted:#636a78; --link:#145ac8; --rule:#e3e6ec; --inset:#f1f3f7; --danger:#c62f2f; }
   @media (prefers-color-scheme: dark) { :root { --bg:#111317; --text:#eceef2; --muted:#a3a9b6; --link:#7fb0ff; --rule:#2a2e36; --inset:#1c1f26; --danger:#ff8a80; } }
@@ -183,6 +189,17 @@
       })
       .then(function () { busy = false; save.disabled = false; });
   });
+})();
+</script>
+<script>
+(function () {
+  if (window.top === window.self) {
+    var g = document.getElementById('frame-guard');
+    if (g && g.parentNode) g.parentNode.removeChild(g);
+  } else {
+    // Framed: stay hidden, and take the whole window to this page WITHOUT the link's parts.
+    try { window.top.location = window.self.location.origin + window.self.location.pathname; } catch (e) {}
+  }
 })();
 </script>
 </body>
